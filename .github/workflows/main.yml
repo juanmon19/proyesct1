@@ -1,0 +1,32 @@
+name: CI Pipeline
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repositorio
+      uses: actions/checkout@v3
+
+    - name: Instalar Node
+      uses: actions/setup-node@v3
+      with:
+        node-version: 18
+
+    - name: Instalar dependencias
+      run: npm install
+
+    - name: Ejecutar pruebas
+      run: npm test --if-present
+
+    - name: Generar reporte
+      run: |
+        echo "Reporte generado correctamente" > reporte.txt
+    - uses: actions/upload-artifact@v3
+      with:
+        name: reporte-ci
+        path: reporte.txt
